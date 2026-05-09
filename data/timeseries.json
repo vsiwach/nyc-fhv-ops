@@ -1,0 +1,1097 @@
+{
+  "series": [
+    {
+      "date": "2014-07-03",
+      "actual": 21597,
+      "forecast": null,
+      "low": null,
+      "high": null,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-04",
+      "actual": 14148,
+      "forecast": null,
+      "low": null,
+      "high": null,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-05",
+      "actual": 10890,
+      "forecast": null,
+      "low": null,
+      "high": null,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-06",
+      "actual": 11443,
+      "forecast": null,
+      "low": null,
+      "high": null,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-07",
+      "actual": 18280,
+      "forecast": null,
+      "low": null,
+      "high": null,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-08",
+      "actual": 25763,
+      "forecast": null,
+      "low": null,
+      "high": null,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-09",
+      "actual": 27817,
+      "forecast": null,
+      "low": null,
+      "high": null,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-10",
+      "actual": 30541,
+      "forecast": 22544,
+      "low": 16534,
+      "high": 28554,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-11",
+      "actual": 28752,
+      "forecast": 15095,
+      "low": 9085,
+      "high": 21105,
+      "isFuture": false,
+      "anomaly": "pos",
+      "anomaly_delta": 13657.2502448862,
+      "anomaly_label": "World Cup final weekend \u00b7 +20%"
+    },
+    {
+      "date": "2014-07-12",
+      "actual": 25936,
+      "forecast": 11837,
+      "low": 5827,
+      "high": 17847,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": 14099.2502448862
+    },
+    {
+      "date": "2014-07-13",
+      "actual": 21082,
+      "forecast": 12390,
+      "low": 6380,
+      "high": 18400,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-14",
+      "actual": 27350,
+      "forecast": 19227,
+      "low": 13217,
+      "high": 25237,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-15",
+      "actual": 33845,
+      "forecast": 26710,
+      "low": 20700,
+      "high": 32720,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-16",
+      "actual": 28607,
+      "forecast": 28764,
+      "low": 22754,
+      "high": 34774,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-17",
+      "actual": 30710,
+      "forecast": 31488,
+      "low": 25478,
+      "high": 37498,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-18",
+      "actual": 29860,
+      "forecast": 29699,
+      "low": 23689,
+      "high": 35709,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-19",
+      "actual": 25726,
+      "forecast": 26883,
+      "low": 20873,
+      "high": 32893,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-20",
+      "actual": 21212,
+      "forecast": 22029,
+      "low": 16019,
+      "high": 28039,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-21",
+      "actual": 23578,
+      "forecast": 28297,
+      "low": 22287,
+      "high": 34307,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-22",
+      "actual": 29029,
+      "forecast": 34792,
+      "low": 28782,
+      "high": 40802,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": -5762.7497551138
+    },
+    {
+      "date": "2014-07-23",
+      "actual": 34073,
+      "forecast": 29554,
+      "low": 23544,
+      "high": 35564,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-24",
+      "actual": 32050,
+      "forecast": 31657,
+      "low": 25647,
+      "high": 37667,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-25",
+      "actual": 29975,
+      "forecast": 30807,
+      "low": 24797,
+      "high": 36817,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-26",
+      "actual": 27708,
+      "forecast": 26673,
+      "low": 20663,
+      "high": 32683,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-27",
+      "actual": 22590,
+      "forecast": 22159,
+      "low": 16149,
+      "high": 28169,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-28",
+      "actual": 23981,
+      "forecast": 24525,
+      "low": 18515,
+      "high": 30535,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-29",
+      "actual": 27589,
+      "forecast": 29976,
+      "low": 23966,
+      "high": 35986,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-30",
+      "actual": 30740,
+      "forecast": 35020,
+      "low": 29010,
+      "high": 41030,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-07-31",
+      "actual": 33541,
+      "forecast": 32997,
+      "low": 26987,
+      "high": 39007,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-01",
+      "actual": 32353,
+      "forecast": 30922,
+      "low": 24912,
+      "high": 36932,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-02",
+      "actual": 28678,
+      "forecast": 28655,
+      "low": 22645,
+      "high": 34665,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-03",
+      "actual": 23146,
+      "forecast": 23537,
+      "low": 17527,
+      "high": 29547,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-04",
+      "actual": 24952,
+      "forecast": 24928,
+      "low": 18918,
+      "high": 30938,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-05",
+      "actual": 28094,
+      "forecast": 28536,
+      "low": 22526,
+      "high": 34546,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-06",
+      "actual": 30495,
+      "forecast": 31687,
+      "low": 25677,
+      "high": 37697,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-07",
+      "actual": 32759,
+      "forecast": 34488,
+      "low": 28478,
+      "high": 40498,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-08",
+      "actual": 30411,
+      "forecast": 33300,
+      "low": 27290,
+      "high": 39310,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-09",
+      "actual": 26286,
+      "forecast": 29625,
+      "low": 23615,
+      "high": 35635,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-10",
+      "actual": 20584,
+      "forecast": 24093,
+      "low": 18083,
+      "high": 30103,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-11",
+      "actual": 22632,
+      "forecast": 25899,
+      "low": 19889,
+      "high": 31909,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-12",
+      "actual": 29646,
+      "forecast": 29041,
+      "low": 23031,
+      "high": 35051,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-13",
+      "actual": 29788,
+      "forecast": 31442,
+      "low": 25432,
+      "high": 37452,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-14",
+      "actual": 30457,
+      "forecast": 33706,
+      "low": 27696,
+      "high": 39716,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-15",
+      "actual": 28974,
+      "forecast": 31358,
+      "low": 25348,
+      "high": 37368,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-16",
+      "actual": 26234,
+      "forecast": 27233,
+      "low": 21223,
+      "high": 33243,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-17",
+      "actual": 21209,
+      "forecast": 21531,
+      "low": 15521,
+      "high": 27541,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-18",
+      "actual": 21956,
+      "forecast": 23579,
+      "low": 17569,
+      "high": 29589,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-19",
+      "actual": 24834,
+      "forecast": 30593,
+      "low": 24583,
+      "high": 36603,
+      "isFuture": false,
+      "anomaly": "neg",
+      "anomaly_delta": -5758.7497551138,
+      "anomaly_label": "Drop \u00b7 -7%"
+    },
+    {
+      "date": "2014-08-20",
+      "actual": 27955,
+      "forecast": 30735,
+      "low": 24725,
+      "high": 36745,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-21",
+      "actual": 32304,
+      "forecast": 31404,
+      "low": 25394,
+      "high": 37414,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-22",
+      "actual": 29512,
+      "forecast": 29921,
+      "low": 23911,
+      "high": 35931,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-23",
+      "actual": 27097,
+      "forecast": 27181,
+      "low": 21171,
+      "high": 33191,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-24",
+      "actual": 22036,
+      "forecast": 22156,
+      "low": 16146,
+      "high": 28166,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-25",
+      "actual": 22093,
+      "forecast": 22903,
+      "low": 16893,
+      "high": 28913,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-26",
+      "actual": 24550,
+      "forecast": 25781,
+      "low": 19771,
+      "high": 31791,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-27",
+      "actual": 27018,
+      "forecast": 28902,
+      "low": 22892,
+      "high": 34912,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-28",
+      "actual": 28597,
+      "forecast": 33251,
+      "low": 27241,
+      "high": 39261,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-29",
+      "actual": 27424,
+      "forecast": 30459,
+      "low": 24449,
+      "high": 36469,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-30",
+      "actual": 23930,
+      "forecast": 28044,
+      "low": 22034,
+      "high": 34054,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-08-31",
+      "actual": 23271,
+      "forecast": 22983,
+      "low": 16973,
+      "high": 28993,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-01",
+      "actual": 19961,
+      "forecast": 23040,
+      "low": 17030,
+      "high": 29050,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-02",
+      "actual": 28831,
+      "forecast": 25497,
+      "low": 19487,
+      "high": 31507,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-03",
+      "actual": 32631,
+      "forecast": 27965,
+      "low": 21955,
+      "high": 33975,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-04",
+      "actual": 38360,
+      "forecast": 29544,
+      "low": 23534,
+      "high": 35554,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-05",
+      "actual": 42319,
+      "forecast": 28371,
+      "low": 22361,
+      "high": 34381,
+      "isFuture": false,
+      "anomaly": "pos",
+      "anomaly_delta": 13948.250244886196,
+      "anomaly_label": "US Open + Fashion Week kickoff \u00b7 +34%"
+    },
+    {
+      "date": "2014-09-06",
+      "actual": 40520,
+      "forecast": 24877,
+      "low": 18867,
+      "high": 30887,
+      "isFuture": false,
+      "anomaly": "pos",
+      "anomaly_delta": 15643.250244886196,
+      "anomaly_label": "Sat US Open quarterfinals \u00b7 +23%"
+    },
+    {
+      "date": "2014-09-07",
+      "actual": 30134,
+      "forecast": 24218,
+      "low": 18208,
+      "high": 30228,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-08",
+      "actual": 30360,
+      "forecast": 20908,
+      "low": 14898,
+      "high": 26918,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": 9452.250244886196
+    },
+    {
+      "date": "2014-09-09",
+      "actual": 34560,
+      "forecast": 29778,
+      "low": 23768,
+      "high": 35788,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-10",
+      "actual": 35910,
+      "forecast": 33578,
+      "low": 27568,
+      "high": 39588,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-11",
+      "actual": 36439,
+      "forecast": 39307,
+      "low": 33297,
+      "high": 45317,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-12",
+      "actual": 39540,
+      "forecast": 43266,
+      "low": 37256,
+      "high": 49276,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-13",
+      "actual": 43205,
+      "forecast": 41467,
+      "low": 35457,
+      "high": 47477,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-14",
+      "actual": 28122,
+      "forecast": 31081,
+      "low": 25071,
+      "high": 37091,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-15",
+      "actual": 29454,
+      "forecast": 31307,
+      "low": 25297,
+      "high": 37317,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-16",
+      "actual": 36092,
+      "forecast": 35507,
+      "low": 29497,
+      "high": 41517,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-17",
+      "actual": 35531,
+      "forecast": 36857,
+      "low": 30847,
+      "high": 42867,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-18",
+      "actual": 40274,
+      "forecast": 37386,
+      "low": 31376,
+      "high": 43396,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-19",
+      "actual": 41017,
+      "forecast": 40487,
+      "low": 34477,
+      "high": 46497,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-20",
+      "actual": 38864,
+      "forecast": 44152,
+      "low": 38142,
+      "high": 50162,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-21",
+      "actual": 28620,
+      "forecast": 29069,
+      "low": 23059,
+      "high": 35079,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-22",
+      "actual": 28312,
+      "forecast": 30401,
+      "low": 24391,
+      "high": 36411,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-23",
+      "actual": 30316,
+      "forecast": 37039,
+      "low": 31029,
+      "high": 43049,
+      "isFuture": false,
+      "anomaly": "neg",
+      "anomaly_delta": -6722.7497551138,
+      "anomaly_label": "Drop \u00b7 -13%"
+    },
+    {
+      "date": "2014-09-24",
+      "actual": 31301,
+      "forecast": 36478,
+      "low": 30468,
+      "high": 42488,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-25",
+      "actual": 38203,
+      "forecast": 41221,
+      "low": 35211,
+      "high": 47231,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-26",
+      "actual": 37504,
+      "forecast": 41964,
+      "low": 35954,
+      "high": 47974,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-27",
+      "actual": 39468,
+      "forecast": 39811,
+      "low": 33801,
+      "high": 45821,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-28",
+      "actual": 29656,
+      "forecast": 29567,
+      "low": 23557,
+      "high": 35577,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-29",
+      "actual": 29201,
+      "forecast": 29259,
+      "low": 23249,
+      "high": 35269,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-09-30",
+      "actual": 33431,
+      "forecast": 31263,
+      "low": 25253,
+      "high": 37273,
+      "isFuture": false,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-10-01",
+      "actual": null,
+      "forecast": 32248,
+      "low": 25860,
+      "high": 38636,
+      "isFuture": true,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-10-02",
+      "actual": null,
+      "forecast": 39150,
+      "low": 32604,
+      "high": 45696,
+      "isFuture": true,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-10-03",
+      "actual": null,
+      "forecast": 38451,
+      "low": 31751,
+      "high": 45151,
+      "isFuture": true,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-10-04",
+      "actual": null,
+      "forecast": 40415,
+      "low": 33564,
+      "high": 47265,
+      "isFuture": true,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-10-05",
+      "actual": null,
+      "forecast": 30603,
+      "low": 23605,
+      "high": 37600,
+      "isFuture": true,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-10-06",
+      "actual": null,
+      "forecast": 30148,
+      "low": 23006,
+      "high": 37290,
+      "isFuture": true,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-10-07",
+      "actual": null,
+      "forecast": 34378,
+      "low": 27094,
+      "high": 41661,
+      "isFuture": true,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-10-08",
+      "actual": null,
+      "forecast": 33194,
+      "low": 25772,
+      "high": 40617,
+      "isFuture": true,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-10-09",
+      "actual": null,
+      "forecast": 40096,
+      "low": 32538,
+      "high": 47655,
+      "isFuture": true,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-10-10",
+      "actual": null,
+      "forecast": 39397,
+      "low": 31705,
+      "high": 47090,
+      "isFuture": true,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-10-11",
+      "actual": null,
+      "forecast": 41361,
+      "low": 33538,
+      "high": 49185,
+      "isFuture": true,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-10-12",
+      "actual": null,
+      "forecast": 31549,
+      "low": 23596,
+      "high": 39503,
+      "isFuture": true,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-10-13",
+      "actual": null,
+      "forecast": 31094,
+      "low": 23014,
+      "high": 39175,
+      "isFuture": true,
+      "anomaly": null,
+      "anomaly_delta": null
+    },
+    {
+      "date": "2014-10-14",
+      "actual": null,
+      "forecast": 35324,
+      "low": 27119,
+      "high": 43530,
+      "isFuture": true,
+      "anomaly": null,
+      "anomaly_delta": null
+    }
+  ],
+  "history_start": "2014-07-03",
+  "history_end": "2014-09-30",
+  "forecast_horizon_days": 14,
+  "model": "7-day seasonal naive + linear trend",
+  "resid_std": 4688.076126499215,
+  "n": 90,
+  "anomalies": [
+    {
+      "date": "2014-07-11",
+      "delta": 13657.2502448862,
+      "tone": "pos"
+    },
+    {
+      "date": "2014-07-12",
+      "delta": 14099.2502448862,
+      "tone": "pos"
+    },
+    {
+      "date": "2014-09-05",
+      "delta": 13948.250244886196,
+      "tone": "pos"
+    },
+    {
+      "date": "2014-09-06",
+      "delta": 15643.250244886196,
+      "tone": "pos"
+    },
+    {
+      "date": "2014-09-08",
+      "delta": 9452.250244886196,
+      "tone": "pos"
+    },
+    {
+      "date": "2014-09-23",
+      "delta": -6722.7497551138,
+      "tone": "neg"
+    },
+    {
+      "date": "2014-07-22",
+      "delta": -5762.7497551138,
+      "tone": "neg"
+    },
+    {
+      "date": "2014-08-19",
+      "delta": -5758.7497551138,
+      "tone": "neg"
+    }
+  ]
+}

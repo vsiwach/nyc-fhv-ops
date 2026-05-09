@@ -1,0 +1,72 @@
+[
+  {
+    "date": "2014-04-21",
+    "name": "Boston Marathon Monday (NYC echo)",
+    "tone": "neg",
+    "impact": "\u22122%",
+    "sub": "lower business travel"
+  },
+  {
+    "date": "2014-05-04",
+    "name": "Five Boro Bike Tour",
+    "tone": "neg",
+    "impact": "\u221218% (BK/MN closures)",
+    "sub": "Sun \u00b7 road closures"
+  },
+  {
+    "date": "2014-06-08",
+    "name": "Belmont Stakes (California Chrome)",
+    "tone": "pos",
+    "impact": "+9% (Queens)",
+    "sub": "Sat \u00b7 102k att."
+  },
+  {
+    "date": "2014-06-13",
+    "name": "Rangers Stanley Cup Final G5 (MSG)",
+    "tone": "pos",
+    "impact": "+14% (MN late)",
+    "sub": "Fri 20:00 \u00b7 18k att."
+  },
+  {
+    "date": "2014-06-29",
+    "name": "NYC Pride March",
+    "tone": "pos",
+    "impact": "+22% (MN downtown)",
+    "sub": "Sun \u00b7 2M+ attendance"
+  },
+  {
+    "date": "2014-07-04",
+    "name": "Independence Day fireworks",
+    "tone": "pos",
+    "impact": "+11% (city-wide)",
+    "sub": "Fri 21:30 \u00b7 East River"
+  },
+  {
+    "date": "2014-08-25",
+    "name": "US Open Tennis opening",
+    "tone": "pos",
+    "impact": "+13% (Flushing)",
+    "sub": "two-week run"
+  },
+  {
+    "date": "2014-09-04",
+    "name": "Fashion Week opening",
+    "tone": "pos",
+    "impact": "+8% (Midtown)",
+    "sub": "Thu\u2013Thu \u00b7 multi-venue"
+  },
+  {
+    "date": "2014-09-21",
+    "name": "People's Climate March",
+    "tone": "pos",
+    "impact": "+14% (MN closures)",
+    "sub": "Sun \u00b7 400k attendance"
+  },
+  {
+    "date": "2014-09-25",
+    "name": "Pope Francis NYC visit (planning)",
+    "tone": "neg",
+    "impact": "\u22126%",
+    "sub": "Thu \u00b7 UN closures"
+  }
+]

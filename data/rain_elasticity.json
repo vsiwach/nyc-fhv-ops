@@ -1,0 +1,182 @@
+[
+  {
+    "id": "MN-FD",
+    "name": "Financial Dist.",
+    "b": "MN",
+    "coef_per_10mm": 1.8
+  },
+  {
+    "id": "MN-SH",
+    "name": "SoHo / Tribeca",
+    "b": "MN",
+    "coef_per_10mm": 6.5
+  },
+  {
+    "id": "MN-CV",
+    "name": "Chelsea / Village",
+    "b": "MN",
+    "coef_per_10mm": 9.2
+  },
+  {
+    "id": "MN-MD",
+    "name": "Midtown",
+    "b": "MN",
+    "coef_per_10mm": 8.1
+  },
+  {
+    "id": "MN-UE",
+    "name": "Upper East",
+    "b": "MN",
+    "coef_per_10mm": 11.9
+  },
+  {
+    "id": "MN-UW",
+    "name": "Upper West",
+    "b": "MN",
+    "coef_per_10mm": 5.7
+  },
+  {
+    "id": "MN-HL",
+    "name": "Harlem",
+    "b": "MN",
+    "coef_per_10mm": -7.3
+  },
+  {
+    "id": "MN-WH",
+    "name": "Wash. Hgts.",
+    "b": "MN",
+    "coef_per_10mm": -19.3
+  },
+  {
+    "id": "BK-DT",
+    "name": "Downtown Bk",
+    "b": "BK",
+    "coef_per_10mm": -2.5
+  },
+  {
+    "id": "BK-WB",
+    "name": "Williamsburg",
+    "b": "BK",
+    "coef_per_10mm": -4.3
+  },
+  {
+    "id": "BK-PS",
+    "name": "Park Slope",
+    "b": "BK",
+    "coef_per_10mm": -5.5
+  },
+  {
+    "id": "BK-BS",
+    "name": "Bed-Stuy",
+    "b": "BK",
+    "coef_per_10mm": -6.9
+  },
+  {
+    "id": "BK-FG",
+    "name": "Flatbush",
+    "b": "BK",
+    "coef_per_10mm": -7.9
+  },
+  {
+    "id": "BK-CI",
+    "name": "Coney Is.",
+    "b": "BK",
+    "coef_per_10mm": -11.2
+  },
+  {
+    "id": "BK-BP",
+    "name": "Bay Ridge",
+    "b": "BK",
+    "coef_per_10mm": -10.4
+  },
+  {
+    "id": "BK-EN",
+    "name": "East NY",
+    "b": "BK",
+    "coef_per_10mm": -6.0
+  },
+  {
+    "id": "QN-LIC",
+    "name": "LIC / Astoria",
+    "b": "QN",
+    "coef_per_10mm": -10.1
+  },
+  {
+    "id": "QN-JH",
+    "name": "Jackson Hgts.",
+    "b": "QN",
+    "coef_per_10mm": -12.3
+  },
+  {
+    "id": "QN-FL",
+    "name": "Flushing",
+    "b": "QN",
+    "coef_per_10mm": -21.6
+  },
+  {
+    "id": "QN-FH",
+    "name": "Forest Hills",
+    "b": "QN",
+    "coef_per_10mm": -11.8
+  },
+  {
+    "id": "QN-JFK",
+    "name": "JFK Airport",
+    "b": "QN",
+    "coef_per_10mm": -4.9
+  },
+  {
+    "id": "QN-LGA",
+    "name": "LGA Airport",
+    "b": "QN",
+    "coef_per_10mm": -5.1
+  },
+  {
+    "id": "QN-JAM",
+    "name": "Jamaica",
+    "b": "QN",
+    "coef_per_10mm": -9.9
+  },
+  {
+    "id": "BX-SB",
+    "name": "South Bronx",
+    "b": "BX",
+    "coef_per_10mm": -12.0
+  },
+  {
+    "id": "BX-FH",
+    "name": "Fordham",
+    "b": "BX",
+    "coef_per_10mm": -12.3
+  },
+  {
+    "id": "BX-RP",
+    "name": "Riverdale",
+    "b": "BX",
+    "coef_per_10mm": -12.1
+  },
+  {
+    "id": "BX-CB",
+    "name": "Co-op City",
+    "b": "BX",
+    "coef_per_10mm": -13.7
+  },
+  {
+    "id": "SI-NS",
+    "name": "North Shore",
+    "b": "SI",
+    "coef_per_10mm": -7.0
+  },
+  {
+    "id": "SI-SS",
+    "name": "South Shore",
+    "b": "SI",
+    "coef_per_10mm": -7.9
+  },
+  {
+    "id": "SI-MR",
+    "name": "Mid Island",
+    "b": "SI",
+    "coef_per_10mm": -22
+  }
+]

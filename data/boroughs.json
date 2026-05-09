@@ -1,0 +1,42 @@
+[
+  {
+    "id": "MN",
+    "name": "Manhattan",
+    "cur": 193582,
+    "prev": 198520,
+    "wow": -2.5,
+    "share": 0.819
+  },
+  {
+    "id": "BK",
+    "name": "Brooklyn",
+    "cur": 29285,
+    "prev": 27534,
+    "wow": 6.4,
+    "share": 0.124
+  },
+  {
+    "id": "QN",
+    "name": "Queens",
+    "cur": 8668,
+    "prev": 9685,
+    "wow": -10.5,
+    "share": 0.037
+  },
+  {
+    "id": "BX",
+    "name": "Bronx",
+    "cur": 2100,
+    "prev": 1869,
+    "wow": 12.4,
+    "share": 0.009
+  },
+  {
+    "id": "SI",
+    "name": "Staten Is.",
+    "cur": 2721,
+    "prev": 2756,
+    "wow": -1.3,
+    "share": 0.012
+  }
+]
