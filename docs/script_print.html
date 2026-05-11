@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>NYC FHV Operations · 3-minute video script</title>
+<style>
+  @page { size: Letter; margin: 0.75in 0.85in; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #111;
+    background: #fff;
+  }
+  body { font-size: 13pt; line-height: 1.55; }
+  h1 {
+    font-size: 22pt;
+    margin: 0 0 4pt 0;
+    letter-spacing: -0.01em;
+  }
+  .sub {
+    font-size: 11pt;
+    color: #555;
+    margin-bottom: 18pt;
+  }
+  h2 {
+    font-size: 14pt;
+    margin: 22pt 0 8pt 0;
+    padding-bottom: 4pt;
+    border-bottom: 1.5pt solid #111;
+    page-break-after: avoid;
+  }
+  .timing {
+    display: inline-block;
+    font-family: "SF Mono", "Menlo", "Courier New", monospace;
+    font-size: 11pt;
+    background: #111;
+    color: #fff;
+    padding: 2pt 8pt;
+    border-radius: 3pt;
+    margin-right: 8pt;
+    letter-spacing: 0.04em;
+  }
+  .cue {
+    font-style: italic;
+    color: #666;
+    font-size: 11.5pt;
+    margin: 8pt 0 8pt 0;
+    padding-left: 12pt;
+    border-left: 2pt solid #c8c4b6;
+  }
+  .spoken {
+    margin: 10pt 0;
+    font-size: 14pt;
+    line-height: 1.6;
+  }
+  .spoken b { font-weight: 600; }
+  .pause {
+    font-family: monospace;
+    color: #999;
+    font-size: 10pt;
+  }
+  .pre {
+    background: #f5f3ec;
+    border-radius: 4pt;
+    padding: 10pt 14pt;
+    font-size: 11pt;
+    margin: 12pt 0;
+  }
+  .pre b { color: #000; }
+  hr {
+    border: none;
+    border-top: 1pt dashed #c8c4b6;
+    margin: 18pt 0;
+  }
+  .page-break { page-break-after: always; }
+  @media print {
+    .spoken { font-size: 14pt; }
+  }
+</style>
+</head>
+<body>
+
+<h1>NYC FHV Operations Console</h1>
+<div class="sub">3-minute video walkthrough · read at a normal pace · pause at the cues in italic</div>
+
+<div class="pre">
+<b>Before you hit record:</b><br/>
+1 · Open <b>https://nyc-fhv-ops.vercel.app</b> in Chrome, only tab, full window<br/>
+2 · Turn on <b>Do Not Disturb</b> (click the date in the menu bar)<br/>
+3 · Press <b>⌘ + Shift + 5</b> → "Record Selected Portion" → enable mic under Options<br/>
+4 · Hit Record, wait 2 seconds in silence, then start with the line below
+</div>
+
+<h2><span class="timing">0:00 – 0:15</span> Setup</h2>
+
+<div class="cue">(Dashboard is open. You're not clicking anything yet.)</div>
+
+<div class="spoken">
+"I'm the GM for Uber's NYC region. Every morning, this is the one screen I open before standup."
+</div>
+
+<div class="spoken">
+"It answers two questions. <b>What changed overnight.</b> And <b>where do I act today.</b>"
+</div>
+
+<div class="spoken">
+"It's built on real Uber NYC ride data from 2014, joined to real weather. Eleven panels, three sections — <b>Today, Diagnose, Act.</b>"
+</div>
+
+<h2><span class="timing">0:15 – 0:50</span> Today</h2>
+
+<div class="cue">(Move your cursor to the KPI strip at the top.)</div>
+
+<div class="spoken">
+"Top strip. Five numbers."
+</div>
+
+<div class="spoken">
+"The third one — '<b>Yesterday vs forecast</b>' — is glowing amber. That means yesterday came in almost 7% above what the model predicted. When that crosses 5%, something happened the model didn't see. <b>That's where I look first.</b>"
+</div>
+
+<div class="cue">(Move down to the big black line chart.)</div>
+
+<div class="spoken">
+"The chart below shows 90 days of actual rides plus a 14-day forecast. The shaded band is what the model is 80% confident the real number will be."
+</div>
+
+<div class="spoken">
+"The red dots are anomalies — days that broke out of the band. They're labeled. <b>US Open opening weekend. World Cup final. Fashion Week kickoff.</b>"
+</div>
+
+<div class="cue">(Slide cursor to the borough leaderboard on the right.)</div>
+
+<div class="spoken">
+"Right side, borough leaderboard. Sorted by week-over-week change. <b>Bronx is up 12%. Brooklyn 6%. Manhattan is actually down 2.5%.</b>"
+</div>
+
+<div class="cue">(Click the Brooklyn row.)</div>
+
+<div class="spoken">
+"One click on Brooklyn — the whole page filters. See the chip in the top bar. The map dims to Brooklyn zones. The rain panel follows. The tension grid follows."
+</div>
+
+<div class="cue">(Click the × on the Brooklyn chip to clear.)</div>
+
+<div class="page-break"></div>
+
+<h2><span class="timing">0:50 – 1:30</span> Diagnose</h2>
+
+<div class="spoken">
+"<b>Diagnose section.</b> The map shows 30 NYC zones. Each circle is a neighborhood, colored by how rides changed this week."
+</div>
+
+<div class="spoken">
+"Green means up, red means down. Manhattan core is mostly green."
+</div>
+
+<div class="cue">(Click the "Rain elasticity" toggle.)</div>
+
+<div class="spoken">
+"Same map, different coloring. This is <b>rain elasticity</b>. How much each zone changes when it rains. Manhattan zones turn green — riders take more Ubers in rain. Outer-borough zones turn red — leisure trips just don't happen in heavy weather."
+</div>
+
+<div class="cue">(Move to the heatmap on the right.)</div>
+
+<div class="spoken">
+"Heatmap. Hour of day across the bottom, day of week down the side. Each cell is one hour of the week, colored by how much it beat or missed expectations."
+</div>
+
+<div class="spoken">
+"<b>Friday and Saturday late-night cells are the strongest green.</b> That's where the demand is showing up right now."
+</div>
+
+<h2><span class="timing">1:30 – 2:30</span> Act</h2>
+
+<div class="spoken">
+"<b>Act section.</b> This is where I make decisions."
+</div>
+
+<div class="cue">(Move to the Pricing × supply tension grid in the lower left.)</div>
+
+<div class="spoken">
+"Tension grid. 16 of NYC's busiest zones. Each card has three numbers — <b>surge multiplier, driver bonus, and unmet ride requests.</b>"
+</div>
+
+<div class="spoken">
+"The border color is the diagnosis. <b>Red border means surge is high but drivers aren't getting paid for it.</b> That's a zone where I need to raise the driver bonus or I'll lose rides."
+</div>
+
+<div class="cue">(Toggle from "PM peak" to "Late".)</div>
+
+<div class="spoken">
+"Switch to Late night and Coney Island flips red. Different time, different problem."
+</div>
+
+<div class="cue">(Move to Incentive ROI panel on the right.)</div>
+
+<div class="spoken">
+"<b>Incentive ROI.</b> This is every promotion I'm running right now. The column that matters is <b>dollars per incremental ride</b> — the rides I wouldn't have gotten without the promo."
+</div>
+
+<div class="spoken">
+"Two are flagged 'cut'. Queens Sunday afternoon is costing 27 dollars per ride against a 10-dollar target. Staten Island weekday baseline, same story. <b>The recap row says I can save 36 thousand a week by killing those.</b>"
+</div>
+
+<div class="page-break"></div>
+
+<h2><span class="timing">1:30 – 2:30</span> Act <span style="color:#888;font-weight:400;font-size:11pt">(continued)</span></h2>
+
+<div class="cue">(Scroll down to the Weather playbook.)</div>
+
+<div class="spoken">
+"<b>Weather playbook.</b> This is real Open-Meteo forecast for the next 48 hours, anchored to the next storm day in the data — <b>Saturday October 4th, a 12-millimeter rain event.</b>"
+</div>
+
+<div class="spoken">
+"Blue bars are rainfall by hour. The blue-shaded region is the storm window. <b>The green-shaded region is the 90-minute bounce</b> after the rain stops, when everyone who didn't go out during the storm suddenly does."
+</div>
+
+<div class="spoken">
+"Below the chart, three actions. <b>Pre-stage</b> a Brooklyn driver bonus before the storm. <b>Kill</b> the Coney Island rider promo during the storm — discount can't make leisure trips happen in a thunderstorm. <b>Surge</b> driver pay right after the storm to catch the bounce."
+</div>
+
+<div class="cue">(Click the "apply" button on the first reco card.)</div>
+
+<div class="spoken">
+"One click queues the action."
+</div>
+
+<h2><span class="timing">2:30 – 2:55</span> The innovation panel</h2>
+
+<div class="cue">(Move cursor to the Rain elasticity panel on the right.)</div>
+
+<div class="spoken">
+"Last panel — and this is the one I want to call out."
+</div>
+
+<div class="spoken">
+"<b>Rain elasticity by zone.</b> I took six months of zone-level ride counts and joined them to real NYC weather. Then I ran a regression for each zone — how does that zone's ride share move per 10 millimeters of rain?"
+</div>
+
+<div class="spoken">
+"Three groups. <b>Rain-positive zones — raise prices in rain. Weather-immune — ignore. Rain-negative zones — suspend rain promos.</b>"
+</div>
+
+<div class="spoken">
+"This isn't a chart, it's a to-do list. The recommendation comes straight from the sign and size of the regression coefficient."
+</div>
+
+<h2><span class="timing">2:55 – 3:00</span> Close</h2>
+
+<div class="spoken">
+"Three sections. Eleven panels. <b>One decision per panel.</b>"
+</div>
+
+<div class="spoken">
+"That's my morning."
+</div>
+
+<div class="cue">(End. Click the stop button in your menu bar.)</div>
+
+<hr/>
+
+<div style="font-size:10pt;color:#888;margin-top:20pt">
+Tips while reading:<br/>
+&middot; Speak at normal pace — recording feels slow but it sounds fine.<br/>
+&middot; Pause at every italic <em>(cue)</em> — silence is fine.<br/>
+&middot; Bold words = the part the grader's ear will catch. Don't rush them.<br/>
+&middot; If you stumble, keep going. Trim later in QuickTime (⌘ + T).
+</div>
+
+</body>
+</html>
