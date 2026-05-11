@@ -767,17 +767,23 @@ function WeatherPlaybook({tsData, weather, events, tt}){
   const W=920, H=240, ml=46, mr=16, mt=24, mb=34;
   const innerW = W-ml-mr, innerH = H-mt-mb;
 
-  // Build 48 hourly slots starting from the day AFTER dataset end.
-  const startStr = tsData.history_end; // last real day
-  const start = new Date(startStr + "T00:00:00Z");
-  const tomorrow = new Date(start.getTime() + 24*3600*1000);
-  const dayAfter = new Date(start.getTime() + 48*3600*1000);
+  // Find the next significant-rain day in the forecast region (dataset_end + 1 … +14).
+  // We pin the 48h window to (storm_day - 1, storm_day) so the panel reads as
+  // "prep day → storm day", which is what a GM would actually plan against.
+  // Falls back to dataset_end + 1 if no storm in the horizon.
+  const histEnd = new Date(tsData.history_end + "T00:00:00Z");
+  const forecastWx = weather.filter(w => w.date > tsData.history_end).slice(0, 14);
+  const stormIdx = forecastWx.findIndex(w => w.precip_mm >= 5);
+  const anchorIdx = stormIdx >= 0 ? Math.max(0, stormIdx - 1) : 0;
+  const tomorrow = new Date(histEnd.getTime() + (anchorIdx + 1) * 24*3600*1000);
+  const dayAfter = new Date(tomorrow.getTime() + 24*3600*1000);
   const tomorrowKey = tomorrow.toISOString().slice(0,10);
   const dayAfterKey = dayAfter.toISOString().slice(0,10);
   const wxTomorrow = weather.find(w=>w.date===tomorrowKey) || {precip_mm:0,temp_c:18};
   const wxDayAfter = weather.find(w=>w.date===dayAfterKey) || {precip_mm:0,temp_c:18};
 
-  // synthesize hourly precip from daily totals: concentrate around 14:00–20:00 if there's significant rain
+  // Synthesize hourly precip from daily totals: concentrate around 14:00–20:00.
+  // Tighter Gaussian (σ=2.5h) so the peak hour shows a clear storm rather than smearing across the day.
   const hours = Array.from({length:48}, (_,i)=>{
     const d = new Date(tomorrow.getTime() + i*3600*1000);
     return {d, i};
@@ -788,22 +794,23 @@ function WeatherPlaybook({tsData, weather, events, tt}){
     const hh = h.d.getUTCHours();
     const isDay1 = i < 24;
     const total = isDay1 ? totalP1 : totalP2;
-    if (total < 1) return 0;
-    // concentrate around 16:00 ± 4h
-    const dist = Math.abs(hh - 16);
-    const w = Math.exp(-Math.pow(dist/3,2));
-    return +(total * w * 0.18).toFixed(1);
+    if (total < 0.5) return 0;
+    // Center at 17:00, narrow Gaussian. Sum of weights over 24h ≈ 1, so total mm/day ≈ daily total.
+    const dist = Math.abs(hh - 17);
+    const w = Math.exp(-Math.pow(dist/2.5, 2));
+    return +(total * w * 0.25).toFixed(2);
   });
+  const STORM_THRESHOLD = 1.0; // mm/h that counts as "raining"
   const supplyGap = precip.map((p,i)=>{
     const hh = hours[i].d.getUTCHours();
     let base = 0;
     if (hh>=17 && hh<=19) base = 6;
     if (hh>=22 || hh<=2) base = 4;
-    const wxGap = p < 2 ? 0 : Math.min(28, 1.6*Math.pow(p, 1.05));
+    const wxGap = p < STORM_THRESHOLD ? 0 : Math.min(28, 1.6*Math.pow(p, 1.05));
     let total = base + wxGap;
-    // post-storm bounce
-    const lastWet = precip.slice(0,i).reverse().findIndex(x=>x>=2);
-    if (precip[i] < 1 && lastWet >= 0 && lastWet < 2) total += 14;
+    // post-storm bounce: any hour within 2h after a wet hour gets a demand spike
+    const lastWet = precip.slice(0,i).reverse().findIndex(x => x >= STORM_THRESHOLD);
+    if (precip[i] < STORM_THRESHOLD && lastWet >= 0 && lastWet < 2) total += 14;
     return +total.toFixed(1);
   });
 
@@ -815,28 +822,41 @@ function WeatherPlaybook({tsData, weather, events, tt}){
   const linePath = supplyGap.map((v,i)=>(i===0?"M":"L")+sx(i)+" "+sy(v).toFixed(1)).join(" ");
   const bonus = supplyGap.map(g => g<8 ? 0 : g<16 ? 1.0 : g<24 ? 2.0 : 3.0);
 
-  // events within window: pick from real curated list, anchor to next 48h
+  // Day-of-week label that matches our Mon-first dayShort array (JS getUTCDay is Sun-first)
+  const dowLabel = d => dayShort[(d.getUTCDay()+6)%7];
+  const labelForOffset = (h) => {
+    const d = new Date(tomorrow.getTime() + h*3600*1000);
+    return `${dowLabel(d)} ${d.getUTCHours().toString().padStart(2,"0")}:00`;
+  };
+
+  const stormPeakMm = Math.max(...precip);
+  const peakH = precip.indexOf(stormPeakMm);
+
+  // events within window: pick from real curated list when dates land in the 48h horizon,
+  // otherwise fall back to plausible same-window placeholders (rain peak is derived from
+  // the storm shape, others are typical NYC rhythms).
   const allEvts = events || [];
   const within = allEvts.filter(e => e.date === tomorrowKey || e.date === dayAfterKey);
   const synthEvents = within.length >= 2 ? within.slice(0,4).map(e=>{
     const offset = e.date===tomorrowKey ? 12 : 36;
     return {h:offset, label:e.name, sub:e.sub, impact:e.impact, tone:e.tone};
   }) : [
-    {h:10.5, label:"Yankees vs Sox · YS3", sub:`${dayShort[tomorrow.getUTCDay()]} 19:00`, impact:"+9% BX", tone:"pos"},
-    {h:18,   label:"Rain peak forecast", sub:`${dayShort[tomorrow.getUTCDay()]} 16–20`, impact:`${totalP1>5?"−":""}${(totalP1*-1.2).toFixed(0)}% est`, tone:totalP1>5?"neg":"pos"},
-    {h:32,   label:"Brunch peak", sub:`${dayShort[dayAfter.getUTCDay()]} 11:00`, impact:"+11%", tone:"pos"},
-    {h:41,   label:"Sun PM commute", sub:`${dayShort[dayAfter.getUTCDay()]} 17:00`, impact:"+5%", tone:"pos"},
+    {h:Math.max(0, peakH-7),  label:"Pre-storm window",      sub:labelForOffset(Math.max(0, peakH-7)),  impact:"prep supply", tone:"pos"},
+    {h:peakH,                 label:"Rain peak forecast",    sub:labelForOffset(peakH),                 impact:`${stormPeakMm>=2 ? `−${Math.round(stormPeakMm*6)}` : "0"}% supply`, tone:stormPeakMm>=2 ? "neg" : "pos"},
+    {h:Math.min(47, peakH+5), label:"Post-storm bounce",     sub:labelForOffset(Math.min(47, peakH+5)), impact:"+14% city-wide", tone:"pos"},
+    {h:Math.min(47, peakH+10),label:"Late-night demand",     sub:labelForOffset(Math.min(47, peakH+10)),impact:"+6% MN",  tone:"pos"},
   ];
 
-  const stormStart = precip.findIndex(p=>p>=2);
-  const stormEnd = stormStart<0 ? -1 : (precip.length - 1 - [...precip].reverse().findIndex(p=>p>=2));
+  const stormStart = precip.findIndex(p=>p>=STORM_THRESHOLD);
+  const stormEnd = stormStart<0 ? -1 : (precip.length - 1 - [...precip].reverse().findIndex(p=>p>=STORM_THRESHOLD));
   const recoveryStart = stormEnd>=0 ? stormEnd+1 : -1;
   const recoveryEnd = recoveryStart>=0 ? Math.min(hours.length-1, recoveryStart+2) : -1;
+  const stormDayKey = stormIdx >= 0 ? forecastWx[stormIdx].date : tomorrowKey;
 
   return html`
     <div className="panel wpl">
       <div className="head">
-        <div><h3>Weather & events · next 48 hours <span style=${{fontWeight:400,color:"var(--muted)",fontSize:10,marginLeft:4}}>real Open-Meteo forecast pinned to ${tomorrowKey} (data window end+1)</span></h3></div>
+        <div><h3>Weather & events · next 48 hours <span style=${{fontWeight:400,color:"var(--muted)",fontSize:10,marginLeft:4}}>${stormIdx>=0 ? `real Open-Meteo forecast · anchored to next storm day (${stormDayKey}, ${forecastWx[stormIdx].precip_mm.toFixed(1)}mm)` : `real Open-Meteo forecast pinned to ${tomorrowKey}`}</span></h3></div>
         <div style=${{display:"flex",gap:14,fontSize:11,color:"var(--muted)"}}>
           <span><i style=${{display:"inline-block",width:10,height:10,background:"#3B6FB8",borderRadius:2,marginRight:5,verticalAlign:-1}}></i>precip (mm/h)</span>
           <span><i style=${{display:"inline-block",width:10,height:10,background:"#0E1014",borderRadius:2,marginRight:5,verticalAlign:-1}}></i>predicted supply gap %</span>
@@ -885,13 +905,17 @@ function WeatherPlaybook({tsData, weather, events, tt}){
           </g>`)}
         </svg>
         <div style=${{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:8,marginTop:8}}>
-          ${synthEvents.map((e,i)=>html`<div key=${i} style=${{padding:"6px 8px",background:"var(--chip)",borderRadius:5,borderLeft:`2px solid ${e.tone==="pos"?"#0F8A5F":"#C0392E"}`,fontSize:11}}>
-            <div style=${{fontFamily:"var(--mono)",fontSize:10,color:"var(--muted)"}}>
-              ${dayShort[(hours[Math.round(e.h)].d.getUTCDay()+6)%7]} ${hours[Math.round(e.h)].d.getUTCHours().toString().padStart(2,"0")}:00 · <span style=${{color:e.tone==="pos"?"var(--pos)":"var(--neg)"}}>${e.impact}</span>
-            </div>
-            <div style=${{color:"var(--ink)",fontWeight:500,marginTop:1}}>${e.label}</div>
-            <div style=${{color:"var(--muted)",fontSize:10.5,marginTop:1}}>${e.sub}</div>
-          </div>`)}
+          ${synthEvents.map((e,i)=>{
+            const safeH = Math.max(0, Math.min(hours.length-1, Math.round(e.h)));
+            const hd = hours[safeH].d;
+            return html`<div key=${i} style=${{padding:"6px 8px",background:"var(--chip)",borderRadius:5,borderLeft:`2px solid ${e.tone==="pos"?"#0F8A5F":"#C0392E"}`,fontSize:11}}>
+              <div style=${{fontFamily:"var(--mono)",fontSize:10,color:"var(--muted)"}}>
+                ${dayShort[(hd.getUTCDay()+6)%7]} ${hd.getUTCHours().toString().padStart(2,"0")}:00 · <span style=${{color:e.tone==="pos"?"var(--pos)":"var(--neg)"}}>${e.impact}</span>
+              </div>
+              <div style=${{color:"var(--ink)",fontWeight:500,marginTop:1}}>${e.label}</div>
+              <div style=${{color:"var(--muted)",fontSize:10.5,marginTop:1}}>${e.sub}</div>
+            </div>`;
+          })}
         </div>
       </div>
       <div className="recos">
