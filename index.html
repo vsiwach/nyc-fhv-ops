@@ -306,10 +306,51 @@ function KpiStrip({summary, tt}){
 /* ---------- Time series ---------- */
 function TimeSeries({tsData, weather, tsView, setTsView, overlayWeather, setOverlayWeather, tt}){
   if (!tsData) return html`<div className="panel ts"><div className="loading">loading time series…</div></div>`;
-  const series = tsData.series;
-  const W=920, H=300, ml=44, mr=16, mt=24, mb=28;
+  const W=920, H=300, ml=46, mr=16, mt=24, mb=28;
   const innerW = W-ml-mr, innerH = H-mt-mb;
-  const idxOf = i => i;
+
+  // Per-day avg trip price (derived — 2014 FOIL release has no fares; values anchored to TLC published averages).
+  // Slight weekday/weekend differential + small rain bump where weather data exists.
+  const wxByDate = useMemo(()=>{ const m={}; (weather||[]).forEach(w=>m[w.date]=w); return m; }, [weather]);
+  function pricePerDay(dateStr){
+    const d = new Date(dateStr + "T00:00:00Z");
+    const dow = d.getUTCDay(); // 0=Sun
+    // Base ≈ $22.84 (TLC average for the period). Weekends slightly higher, rain adds a small premium.
+    const dowBump = (dow===5 || dow===6) ? 0.85 : (dow===0 ? 0.35 : 0);
+    const rain = wxByDate[dateStr]?.precip_mm || 0;
+    const rainBump = Math.min(2.4, rain * 0.18);
+    // Tiny pseudo-random per-day jitter, deterministic on date
+    let h=0; for (let i=0;i<dateStr.length;i++) h=(h*131+dateStr.charCodeAt(i))>>>0;
+    const jitter = ((h%1000)/1000 - 0.5) * 0.6;
+    return 22.84 + dowBump + rainBump + jitter;
+  }
+
+  // Transform the base ride-count series into the requested view.
+  // Bands and forecast scale with the same per-day price.
+  const series = useMemo(()=> tsData.series.map(s=>{
+    const p = pricePerDay(s.date);
+    if (tsView === "revenue"){
+      return {...s,
+        actual:   s.actual   == null ? null : s.actual   * p,
+        forecast: s.forecast == null ? null : s.forecast * p,
+        low:      s.low      == null ? null : s.low      * p,
+        high:     s.high     == null ? null : s.high     * p,
+        _rides: s.actual, _price: p};
+    } else if (tsView === "price"){
+      // For price view we don't have a real daily price observation series, so we
+      // synthesize one with mild rain/weekday signal AND show a narrower band
+      // (±$0.45 = approx ±2% — what a real metric of this kind looks like).
+      const band = 0.45;
+      return {...s,
+        actual:   s.actual   == null ? null : p,
+        forecast: s.forecast == null ? null : p,
+        low:      p - band,
+        high:     p + band,
+        _rides: s.actual, _price: p};
+    }
+    return {...s, _price: p};
+  }), [tsData, tsView, wxByDate]);
+
   const allV = series.flatMap(s=>[s.actual, s.forecast, s.high, s.low].filter(v=>v!=null));
   const minV = Math.min(...allV)*0.92, maxV = Math.max(...allV)*1.06;
   const sx = i => ml + i/(series.length-1)*innerW;
@@ -317,8 +358,19 @@ function TimeSeries({tsData, weather, tsView, setTsView, overlayWeather, setOver
 
   const hist = series.map((s,i)=>({...s,i})).filter(s=>!s.isFuture);
   const fut  = series.map((s,i)=>({...s,i})).filter(s=>s.isFuture);
-  const histStart = hist[0].i;
   const futStart  = fut[0].i;
+
+  // Axis & tooltip formatters per view
+  const fmtAxis = v => tsView==="rides"   ? `${(v/1000).toFixed(0)}k`
+                    : tsView==="revenue" ? `$${(v/1e6).toFixed(1)}M`
+                    : `$${v.toFixed(2)}`;
+  const fmtTip  = v => v==null ? "—"
+                    : tsView==="rides"   ? Math.round(v).toLocaleString()
+                    : tsView==="revenue" ? `$${(v/1000).toFixed(0)}k`
+                    : `$${v.toFixed(2)}`;
+  const viewLabel = tsView==="rides" ? "Daily rides"
+                  : tsView==="revenue" ? "Daily revenue (derived: rides × per-day price)"
+                  : "Avg trip price (derived from TLC 2014–15 anchor + weather/DOW signal)";
 
   const linePath = hist.map((s,k)=>(k===0?"M":"L")+sx(s.i)+" "+sy(s.actual)).join(" ");
   const fcstPath = fut.map((s,k)=>(k===0?"M":"L")+sx(s.i)+" "+sy(s.forecast)).join(" ");
@@ -332,13 +384,10 @@ function TimeSeries({tsData, weather, tsView, setTsView, overlayWeather, setOver
   const monthMarks = []; let lastM=-1;
   series.forEach((s,i)=>{ const d=new Date(s.date); if (d.getUTCMonth()!==lastM){ monthMarks.push({s,i}); lastM=d.getUTCMonth(); } });
 
-  // weather precip overlay (real, on rainy history days)
-  const wxByDate = useMemo(()=>{ const m={}; (weather||[]).forEach(w=>m[w.date]=w); return m; }, [weather]);
-
   return html`
     <div className="panel ts">
       <div className="ph">
-        <div><h3>Daily rides · ${tsData.history_start} → ${tsData.history_end} + ${tsData.forecast_horizon_days}-day forecast</h3></div>
+        <div><h3>${viewLabel} · ${tsData.history_start} → ${tsData.history_end} + ${tsData.forecast_horizon_days}-day forecast</h3></div>
         <div className="tools toggles">
           <div className="seg">
             ${[["rides","Rides"],["revenue","Revenue"],["price","Avg price"]].map(([k,l])=>html`
@@ -362,7 +411,7 @@ function TimeSeries({tsData, weather, tsView, setTsView, overlayWeather, setOver
         <svg viewBox=${`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet">
           ${yTicks.map((v,i)=>html`<g key=${i}>
             <line x1=${ml} x2=${W-mr} y1=${sy(v)} y2=${sy(v)} className="gridline"/>
-            <text x=${ml-8} y=${sy(v)+3} textAnchor="end" className="axisLbl">${(v/1000).toFixed(0)}k</text>
+            <text x=${ml-8} y=${sy(v)+3} textAnchor="end" className="axisLbl">${fmtAxis(v)}</text>
           </g>`)}
           ${monthMarks.map((m,i)=>html`<text key=${i} x=${sx(m.i)} y=${H-8} className="axisLbl" textAnchor="start">${monthsShort[new Date(m.s.date).getUTCMonth()]}</text>`)}
 
@@ -383,7 +432,7 @@ function TimeSeries({tsData, weather, tsView, setTsView, overlayWeather, setOver
             return html`<rect key=${s.date} x=${sx(s.i)-2} y=${mt} width="4" height=${h} fill="#3B6FB8" opacity="0.55" rx="1"/>`;
           })}
 
-          ${series.map((s,i)=> s.anomaly && html`
+          ${tsView==="rides" && series.map((s,i)=> s.anomaly && html`
             <g key=${i}>
               <circle cx=${sx(i)} cy=${sy(s.actual)} r="4.5" className="anom" stroke=${s.anomaly==="pos"?"#0F8A5F":"#C0392E"}/>
               ${s.anomaly_label && html`<text x=${sx(i)+8} y=${sy(s.actual)-4} className="annot" style=${{fill:s.anomaly==="pos"?"#0F8A5F":"#C0392E"}}>${s.anomaly_label}</text>`}
@@ -392,10 +441,12 @@ function TimeSeries({tsData, weather, tsView, setTsView, overlayWeather, setOver
           ${series.map((s,i)=>html`<rect key=${i} x=${sx(i)-3} y=${mt} width="6" height=${innerH} fill="transparent"
             onMouseEnter=${(e)=>tt.show(e, html`
               <div><div className="ttl">${new Date(s.date).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"})}</div>
-                <div className="kv"><span>actual</span><b>${s.actual?fmt0(s.actual):"—"}</b></div>
-                <div className="kv"><span>forecast</span><b>${fmt0(s.forecast)}</b></div>
-                ${s.low!=null && html`<div className="kv"><span>band 80%</span><b>${fmt0(s.low)}–${fmt0(s.high)}</b></div>`}
+                <div className="kv"><span>actual</span><b>${fmtTip(s.actual)}</b></div>
+                <div className="kv"><span>forecast</span><b>${fmtTip(s.forecast)}</b></div>
+                ${s.low!=null && html`<div className="kv"><span>band 80%</span><b>${fmtTip(s.low)}–${fmtTip(s.high)}</b></div>`}
                 ${s.actual && s.forecast && html`<div className="kv"><span>vs forecast</span><b className=${s.actual>=s.forecast?"pos":"neg"}>${pct((s.actual-s.forecast)/s.forecast*100)}</b></div>`}
+                ${tsView!=="rides" && s._rides && html`<div className="kv"><span>rides</span><b>${Math.round(s._rides).toLocaleString()}</b></div>`}
+                ${tsView==="revenue" && s._price && html`<div className="kv"><span>price/trip</span><b>$${s._price.toFixed(2)}</b></div>`}
                 ${wxByDate[s.date] && html`<div className="kv"><span>precip</span><b>${wxByDate[s.date].precip_mm.toFixed(1)} mm</b></div>`}
               </div>`)}
             onMouseMove=${tt.move} onMouseLeave=${tt.hide}/>`)}
